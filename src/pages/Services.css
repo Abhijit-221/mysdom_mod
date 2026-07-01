@@ -1,0 +1,110 @@
+.service-detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
+.service-detail {
+  display: grid;
+  grid-template-columns: 0.55fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.service-detail--reverse {
+  grid-template-columns: 1fr 0.55fr;
+}
+.service-detail--reverse .service-detail__visual {
+  order: 2;
+}
+.service-detail--reverse .service-detail__copy {
+  order: 1;
+}
+
+.service-detail__visual {
+  position: relative;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.service-detail__icon {
+  width: 84px;
+  height: 84px;
+  border-radius: 20px;
+  background: var(--ink);
+  color: var(--gold-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.service-detail__index {
+  position: absolute;
+  bottom: 18px;
+  right: 22px;
+  font-family: var(--font-mono);
+  font-size: 44px;
+  color: var(--paper-3);
+  font-weight: 600;
+}
+
+.service-detail__title {
+  font-size: 26px;
+  margin: 12px 0 14px;
+  font-weight: 600;
+}
+
+.service-detail__desc {
+  color: var(--slate);
+  font-size: 15.5px;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.service-detail__points {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 16px;
+}
+
+.service-detail__points li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.8px;
+  color: var(--ink-text);
+}
+.service-detail__points svg {
+  color: var(--teal);
+  flex-shrink: 0;
+}
+
+.cta-inline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 860px) {
+  .service-detail,
+  .service-detail--reverse {
+    grid-template-columns: 1fr;
+  }
+  .service-detail--reverse .service-detail__visual,
+  .service-detail--reverse .service-detail__copy {
+    order: initial;
+  }
+  .service-detail__visual {
+    aspect-ratio: 16 / 9;
+  }
+  .service-detail__points {
+    grid-template-columns: 1fr;
+  }
+}
